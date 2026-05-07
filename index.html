@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denrei Samuel Angeles - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="#top" onclick="scrollToTop(event)" class="navbar-username">Denrei Samuel Angeles</a>
+            </div>
+            <div class="navbar-right">
+                <a href="#about" class="navbar-link">About</a>
+                <a href="#projects" class="navbar-link">Experience</a>
+                <a href="#certifications" class="navbar-link">Certifications</a>
+                
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                    <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-column hero-column-left">
+                <h1 class="hero-title">Hi, I'm Denrei</h1>
+                <p class="hero-subtitle">Third-Year CS Student | Aspiring Software Engineer</p>
+                
+                <div class="hero-buttons">
+                    <a href="Angeles-Resume.pdf" class="btn btn-primary" target="_blank">View Resume</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+
+                <div class="hero-tech-stack">
+                    <p class="tech-stack-label">Technologies I work with:</p>
+                    <div class="hero-skills">
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Java</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Python</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="Dart" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Dart</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Flutter</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Firebase</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">MySQL</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">PostgreSQL</span>
+                        </div>
+                        <div class="hero-skill-item">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="hero-skill-icon">
+                            <span class="hero-skill-tooltip">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-column hero-column-right">
+                <img src="pfp.png" alt="Denrei Samuel Angeles" class="hero-profile-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text-box">
+                    <h2 class="section-title" style="text-align: left;">About Me</h2>
+                    <p>Third-year Computer Science student and aspiring engineer. I’m fascinated by the intersection of backend systems and mobile technology. Rather than just writing code, I’m passionate about understanding the architecture that makes apps tick. Currently expanding my toolkit with data analytics to bridge the gap between technical logic and real-world insights.</p>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> <a href="mailto:denrei.dev@gmail.com">denrei.dev@gmail.com</a></p>
+                        <p><strong>Location:</strong> Lucena City, Quezon, Philippines</p>
+                    </div>
+                </div>
+                
+                <div class="education-box">
+                    <h3 class="edu-title">Education</h3>
+                    <div class="edu-details">
+                        <div class="edu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        </div>
+                        <div>
+                            <h4>BS Computer Science</h4>
+                            <p class="edu-school">Batangas State University The National Engineering University - Alangilan</p>
+                            <span class="edu-year">Aug 2023 – Expected Jul 2027</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects & Experience</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card" onclick="openModal('modal-1')">
+                    <div class="project-content">
+                        <span class="project-year">2025</span>
+                        <h3 class="project-title">Barangay E-Serbisyo</h3>
+                        <p class="project-desc">Directed end-to-end development of a Flutter-based mobile application to streamline local government services.</p>
+                        <span class="read-more">View Details &rarr;</span>
+                    </div>
+                    <div class="project-tags">
+                        <span>Flutter</span><span>Firebase</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal-2')">
+                    <div class="project-content">
+                        <span class="project-year">2025</span>
+                        <h3 class="project-title">Senti Financial App</h3>
+                        <p class="project-desc">Developed a cross-platform financial management app featuring expense tracking and interactive savings goals.</p>
+                        <span class="read-more">View Details &rarr;</span>
+                    </div>
+                    <div class="project-tags">
+                        <span>Flutter</span><span>Firebase</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal-4')">
+                    <div class="project-content">
+                        <span class="project-year">2025</span>
+                        <h3 class="project-title">Grid 101</h3>
+                        <p class="project-desc">Built a responsive, single-page educational web app simulating a live racing telemetry dashboard.</p>
+                        <span class="read-more">View Details &rarr;</span>
+                    </div>
+                    <div class="project-tags">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openModal('modal-3')">
+                    <div class="project-content">
+                        <span class="project-year">2024</span>
+                        <h3 class="project-title">HearDrop</h3>
+                        <p class="project-desc">Engineered a Java-based donation matching system to efficiently route resources between donors and recipients.</p>
+                        <span class="read-more">View Details &rarr;</span>
+                    </div>
+                    <div class="project-tags">
+                        <span>Java</span><span>MySQL</span><span>JDBC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-1" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-1')">&times;</span>
+            <h2 class="modal-title">Barangay E-Serbisyo</h2>
+            <div class="modal-gallery">
+                <img src="screenshots/barangay/barangay.jpg" alt="Screenshot 1">
+                <img src="screenshots/barangay/barangay1.jpg" alt="Screenshot 2">
+                <img src="screenshots/barangay/barangay2.jpg" alt="Screenshot 3">
+                <img src="screenshots/barangay/barangay3.jpg" alt="Screenshot 4">
+            </div>
+            <div class="modal-description">
+                <p><strong>Overview:</strong> A mobile application designed to streamline local government services. Built from the ground up using Flutter for a seamless cross-platform experience.</p>
+                <p><strong>My Role:</strong> Directed the end-to-end development and architected the system infrastructure, heavily integrating Firebase for real-time database management, user authentication, and secure backend services.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/denreiangeles-code/barangay-e-serbisyo" target="_blank" class="btn btn-primary">View GitHub Repo</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-2" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-2')">&times;</span>
+            <h2 class="modal-title">Senti Financial App</h2>
+            <div class="modal-gallery">
+                <img src="screenshots/senti/senti.jpg" alt="Senti Screenshot">
+                <img src="screenshots/senti/senti1.jpg" alt="Screenshot 2">
+                <img src="screenshots/senti/senti2.jpg" alt="Screenshot 3"> 
+                <img src="screenshots/senti/senti3.jpg" alt="Screenshot 4">
+            </div>
+            <div class="modal-description">
+                <p><strong>Overview:</strong> A cross-platform financial management application featuring granular expense tracking and interactive savings goals.</p>
+                <p><strong>My Role:</strong> Built a modular Flutter codebase to ensure maintainability. Implemented secure user authentication and ensured highly responsive data persistence using FirebaseAuth and Cloud Firestore.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/denreiangeles-code/Senti" target="_blank" class="btn btn-primary">View GitHub Repo</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-3" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-3')">&times;</span>
+            <h2 class="modal-title">HearDrop</h2>
+            <div class="modal-gallery">
+                <img src="screenshots/heardrop/heardrop.png" alt="HearDrop Screenshot">
+                <img src="screenshots/heardrop/heardrop1.png" alt="Screenshot 2">
+                <img src="screenshots/heardrop/heardrop2.png" alt="Screenshot 3">
+            </div>
+            <div class="modal-description">
+                <p><strong>Overview:</strong> A robust Java-based donation matching system designed to efficiently route resources between donors and recipients.</p>
+                <p><strong>My Role:</strong> Designed the backend architecture utilizing Object-Oriented Programming (OOP) principles and the Data Access Object (DAO) pattern. Managed the database integration using MySQL and JDBC for reliable data handling.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/denreiangeles-code/HearDrop" target="_blank" class="btn btn-primary">View GitHub Repo</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-4" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-4')">&times;</span>
+            <h2 class="modal-title">Grid 101</h2>
+            <div class="modal-gallery">
+                <img src="screenshots/grid101/grid.png" alt="Grid 101 Screenshot">
+                <img src="screenshots/grid101/grid1.png" alt="Screenshot 2">
+                <img src="screenshots/grid101/grid2.png" alt="Screenshot 3">
+            </div>
+            <div class="modal-description">
+                <p><strong>Overview:</strong> A responsive, single-page educational web application that simulates a live racing telemetry dashboard.</p>
+                <p><strong>My Role:</strong> Engineered the client-side state management entirely in Vanilla JavaScript. Focused on real-time data manipulation and creating a highly responsive, interactive user interface using pure HTML5 and CSS3.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/denreiangeles-code/Grid101" target="_blank" class="btn btn-primary">View GitHub Repo</a>
+                <a href="https://grid101.vercel.app/" target="_blank" class="btn btn-secondary">Visit Live Site</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="certifications" id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications & Awards</h2>
+            
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        </div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">Dean's Lister</h3>
+                            <p class="cert-issuer">Batangas State University The NEU</p>
+                            <p style="font-size: 0.8rem; color: #6B7280; margin-top: 2px;">1st Yr (1st Sem), 2nd Yr (1st & 2nd Sem), 3rd Yr (1st Sem)</p>
+                        </div>
+                    </div>
+                    <div class="cert-footer">
+                        <span class="cert-date">Latest: Mar 2026</span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">AI App Cloning Workshop</h3>
+                            <p class="cert-issuer">Tutorials Dojo & KadaKareer</p>
+                        </div>
+                    </div>
+                    <div class="cert-footer">
+                        <span class="cert-date">Issued: Mar 2026</span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">JPCS Member (AY 23-26)</h3>
+                            <p class="cert-issuer">Junior Philippine Computer Society</p>
+                            <p style="font-size: 0.75rem; color: #9CA3AF; margin-top: 2px; font-style: italic;">ID: RIVA04363-AY2025-2026-0858</p>
+                        </div>
+                    </div>
+                    <div class="cert-footer">
+                        <span class="cert-date">Latest Issued: Jan 2026</span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        </div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">MOVE in Campus: Blockchain Fundamentals and Applications</h3>
+                            <p class="cert-issuer">Digital Transformation Center & CTI</p>
+                        </div>
+                    </div>
+                    <div class="cert-footer">
+                        <span class="cert-date">Issued: Sep 2025</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h2 class="footer-title">Let's Connect</h2>
+            <p class="footer-text">Feel free to reach out for collaborations or just a friendly chat!</p>
+            
+            <div class="social-links">
+                <a href="mailto:denrei.dev@gmail.com" class="social-link" title="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 8.818h-18.879l5.613-8.813zm9.201-1.259l4.623-3.746v9.458l-4.623-5.712z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/denreiangeles-code" target="_blank" class="social-link" title="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/denreiangeles/" target="_blank" class="social-link" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <p class="footer-copyright">&copy; 2026 Denrei Samuel Angeles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Open Modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevents scrolling the background
+        }
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enables scrolling
+        }
+
+        // Close Modal when clicking outside the box
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- 4. DARK MODE TOGGLE LOGIC ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const bodyElement = document.body;
+
+        // Check local storage to see if they visited before and chose dark mode
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            bodyElement.classList.add('dark-theme');
+            // Change icon to Sun
+            themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            bodyElement.classList.toggle('dark-theme');
+            
+            // Check if dark mode is now active
+            if (bodyElement.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+                // Switch icon to Sun
+                themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                // Switch icon back to Moon
+                themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+            }
+        });
+    </script>
+</body>
+</html>

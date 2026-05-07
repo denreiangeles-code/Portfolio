@@ -1,0 +1,1106 @@
+/* ========================================
+   GLOBAL STYLES & RESET
+   ======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #F9FAFB;
+    color: #111827;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 70px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   STICKY NAVIGATION BAR
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 0;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.navbar-username {
+    font-weight: 600;
+    color: #2563EB;
+    text-decoration: none; /* Keeps it clean since it's a clickable link now */
+    white-space: nowrap; /* FORCES the name to stay on one single line */
+    font-size: clamp(0.9rem, 4vw, 1.25rem); /* Magically shrinks the font if the screen gets too thin */
+}
+
+.navbar-link {
+    color: #374151;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    margin-left: 20px;
+    position: relative; /* Needed for the underline animation */
+}
+
+.navbar-link:hover {
+    color: #2563EB;
+}
+
+/* THE NEW ACTIVE STATE INDICATOR */
+.navbar-link.active {
+    color: #2563EB;
+}
+
+.navbar-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #2563EB;
+    border-radius: 2px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds consistent spacing between links */
+    flex-wrap: nowrap; /* Crucial: Forces everything to stay on one line */
+}
+
+/* Also ensure the button itself doesn't get squished */
+.theme-btn {
+    flex-shrink: 0; 
+    /* ... keep the rest of your existing .theme-btn styles ... */
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px; /* Adjusted slightly so it's not too far away */
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #111827;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #2563EB, #10B981);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* ========================================
+   HERO SECTION (2-Column)
+   ======================================== */
+.hero {
+    background-color: #F9FAFB; /* Clean, light base color */
+    padding: 50px 20px 0px; 
+    position: relative;
+    overflow: hidden; /* Crucial: Keeps the waves from spilling outside the section */
+}
+
+/* Make sure the content sits ABOVE the background waves */
+.hero-container {
+    display: flex;
+    align-items: stretch; 
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 2; /* Forces the text and images to the front */
+}
+
+/* Wave Layer 1 (Blue and Green overlapping curves) */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 120%;
+    height: 200%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,150 Q300,50 600,150 T1200,150' stroke='rgba(37, 99, 235, 0.08)' stroke-width='2' fill='none'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,300 Q300,400 600,300 T1200,300' stroke='rgba(16, 185, 129, 0.06)' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-size: 1200px 600px;
+    animation: wavesFloat 30s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none; /* Ensures you can still click buttons underneath the invisible box */
+}
+
+/* Wave Layer 2 (Moves slightly differently for a parallax effect) */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 120%;
+    height: 200%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,200 Q300,100 600,200 T1200,200' stroke='rgba(16, 185, 129, 0.05)' stroke-width='2' fill='none'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,450 Q300,550 600,450 T1200,450' stroke='rgba(37, 99, 235, 0.04)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-size: 1200px 600px;
+    animation: wavesFloat 25s ease-in-out infinite reverse;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* The Animation Engine */
+@keyframes wavesFloat {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(-2%) translateY(-3%);
+    }
+    50% {
+        transform: translateX(-3%) translateY(2%);
+    }
+    75% {
+        transform: translateX(-1%) translateY(-2%);
+    }
+}
+
+.hero-column {
+    flex: 1;
+}
+
+.hero-column-left {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Removed the padding-bottom that was pushing the text up */
+}
+
+.hero-column-right {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0.1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #6B7280;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem; 
+}
+
+/* Button Styles (Restored just in case they were lost) */
+.btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: pointer;
+}
+.btn-primary {
+    background-color: #2563EB;
+    color: white;
+    border: 2px solid #2563EB;
+}
+.btn-primary:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #2563EB;
+    border: 2px solid #2563EB;
+    /* Ensure the transition is there so the color fills smoothly */
+    transition: all 0.3s ease; 
+}
+
+.btn-secondary:hover {
+    background-color: #2563EB; /* Fills with the solid blue */
+    color: white; /* Changes text to white */
+    transform: translateY(-2px); /* Keeps that nice little lift effect */
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); /* Adds a subtle blue shadow */
+}
+
+.hero-profile-img {
+    width: 100%;
+    max-width: 650px; /* Increased from 500px to make you bigger! */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+    display: block; 
+}
+
+/* ========================================
+   TECH STACK (Inside Hero)
+   ======================================== */
+.hero-tech-stack {
+    margin-top: 10px;
+}
+
+.tech-stack-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6B7280;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Force exactly 4 columns using CSS Grid */
+.hero-skills {
+    display: grid;
+    grid-template-columns: repeat(4, 60px); /* 4 columns, each 60px wide */
+    gap: 15px; /* Clean, even spacing between boxes */
+}
+
+/* The square icon boxes */
+.hero-skill-item {
+    position: relative; /* Required for the tooltip to anchor correctly */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px; 
+    height: 60px; /* Perfect square */
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.hero-skill-icon {
+    width: 32px; 
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+/* Tooltip styling (Hidden by default) */
+.hero-skill-tooltip {
+    position: absolute;
+    bottom: -35px; /* Drops it right below the box */
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background-color: #111827;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none; /* Prevents the tooltip from blocking mouse clicks */
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+/* Hover Effects */
+.hero-skill-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    border-color: #d1d5db;
+    z-index: 50; /* <-- THIS IS THE FIX: Pulls the hovered box and tooltip to the very front */
+}
+
+.hero-skill-item:hover .hero-skill-icon {
+    transform: scale(1.1); /* Slight zoom on icon */
+}
+
+.hero-skill-item:hover .hero-skill-tooltip {
+    opacity: 1; /* Shows the tooltip */
+    transform: translateX(-50%) scale(1); /* Pops it into place */
+}
+
+/* ========================================
+   ABOUT & EDUCATION SECTION (Merged)
+   ======================================== */
+.about {
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center; /* Changed from 'stretch' to 'center' so it balances nicely */
+}
+
+.about-text-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4B5563;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #E5E7EB;
+}
+
+.contact-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #111827;
+}
+
+.contact-info a {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.education-box {
+    background-color: #F9FAFB;
+    padding: 35px; /* Slightly reduced padding */
+    border-radius: 16px;
+    border: 1px solid #E5E7EB;
+    height: fit-content; /* This stops the box from growing vertically! */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02); /* Added a tiny shadow to make it pop */
+}
+
+.about-text-box .section-title {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.about-text-box .section-title::after {
+    margin: 1rem 0 0 0; /* Pushes the gradient underline to the left edge */
+}
+
+.edu-title {
+    font-size: 1.5rem;
+    color: #111827;
+    margin-bottom: 1.5rem;
+}
+
+.edu-details {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.edu-icon {
+    background-color: #2563EB;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edu-details h4 {
+    font-size: 1.2rem;
+    color: #111827;
+    margin-bottom: 5px;
+}
+
+.edu-school {
+    color: #4B5563;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.edu-year {
+    display: inline-block;
+    background-color: #E0E7FF;
+    color: #4338CA;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ========================================
+   PROJECTS SECTION (Cards)
+   ======================================== */
+.projects {
+    padding: 80px 20px 100px;
+    background-color: #F9FAFB;
+    position: relative; /* Needed for the waves */
+    overflow: hidden; /* Keeps waves inside the section */
+}
+
+/* Forces the content to sit above the waves */
+.projects .container {
+    position: relative;
+    z-index: 2; 
+}
+
+/* Wave Layer 1 */
+.projects::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,150 Q300,50 600,150 T1200,150' stroke='rgba(37, 99, 235, 0.06)' stroke-width='2' fill='none'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,300 Q300,400 600,300 T1200,300' stroke='rgba(16, 185, 129, 0.04)' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-size: 1200px 600px;
+    animation: wavesFloat 30s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none; 
+}
+
+/* Wave Layer 2 */
+.projects::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: -10%;
+    width: 120%;
+    height: 120%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,200 Q300,100 600,200 T1200,200' stroke='rgba(16, 185, 129, 0.03)' stroke-width='2' fill='none'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg width='1200' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,450 Q300,550 600,450 T1200,450' stroke='rgba(37, 99, 235, 0.03)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-size: 1200px 600px;
+    animation: wavesFloat 25s ease-in-out infinite reverse;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: #2563EB;
+}
+
+.project-year {
+    display: inline-block;
+    color: #6B7280;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    color: #111827;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.project-desc {
+    color: #4B5563;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.project-tags span {
+    background-color: #F3F4F6;
+    color: #374151;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Responsive fixes for the new grids */
+@media (max-width: 968px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   PROJECT MODALS (Pop-ups)
+   ======================================== */
+.project-card {
+    cursor: pointer; /* Makes it clear the card is clickable */
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #2563EB;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* The dark background overlay */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000; /* Must be higher than your sticky navbar */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 24, 39, 0.6); /* Dark semi-transparent background */
+    backdrop-filter: blur(5px); /* Blurs the website behind the pop-up */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* The actual pop-up box */
+.modal-content {
+    background-color: #ffffff;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh; /* Prevents it from going off-screen */
+    overflow-y: auto; /* Adds a scrollbar inside the modal if content is long */
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: modalFadeIn 0.3s ease-out forwards;
+}
+
+/* Close 'X' Button */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #9CA3AF;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #111827;
+}
+
+/* Modal Content Styling */
+.modal-title {
+    font-size: 2rem;
+    color: #111827;
+    margin-bottom: 20px;
+    padding-right: 30px; /* Prevents text from hitting the close button */
+}
+
+.modal-gallery {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    overflow-x: auto; /* Allows scrolling if you put many screenshots */
+}
+
+.modal-gallery img {
+    height: 250px;
+    width: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #E5E7EB;
+}
+
+.modal-description p {
+    font-size: 1.05rem;
+    color: #4B5563;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.modal-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    gap: 15px;
+}
+
+/* Premium Pop-up Animation */
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================
+   CERTIFICATIONS SECTION
+   ======================================== */
+.certifications {
+    padding: 80px 20px;
+    background-color: #ffffff; /* Alternates with the gray projects background */
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.cert-card {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* NEW FIX: Turns the card into a flexible column */
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensures the card stretches to match its neighbor */
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: #D1D5DB;
+}
+
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cert-icon {
+    background-color: #E0E7FF;
+    color: #4338CA;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cert-title {
+    font-size: 1.15rem;
+    color: #111827;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cert-issuer {
+    color: #6B7280;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #E5E7EB;
+    
+    /* NEW FIX: Pushes the footer to the absolute bottom of the card */
+    margin-top: auto; 
+}
+
+.cert-date {
+    font-size: 0.85rem;
+    color: #9CA3AF;
+    font-weight: 500;
+}
+
+.cert-link {
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.cert-link:hover {
+    color: #1D4ED8;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: white;
+    padding: 60px 20px 40px;
+    text-align: center;
+}
+
+.footer-title { font-size: 2.5rem; margin-bottom: 1rem; }
+.footer-text { margin-bottom: 2rem; opacity: 0.9; }
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover { transform: translateY(-5px); }
+.social-link svg { width: 24px; height: 24px; fill: white; }
+
+/* ========================================
+   DARK MODE TOGGLE & STYLES
+   ======================================== */
+
+/* The Toggle Button Styling */
+.theme-btn {
+    background: none;
+    border: none;
+    color: #374151;
+    cursor: pointer;
+    margin-left: 20px;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background-color: #F3F4F6;
+    color: #2563EB;
+}
+
+/* --- THE DARK THEME OVERRIDES --- */
+body.dark-theme {
+    background-color: #111827;
+    color: #F9FAFB;
+}
+
+/* Navbar Dark */
+body.dark-theme .navbar {
+    background: rgba(17, 24, 39, 0.95);
+    border-bottom: 1px solid #374151;
+}
+body.dark-theme .navbar-link, 
+body.dark-theme .theme-btn {
+    color: #D1D5DB;
+}
+body.dark-theme .navbar-link:hover, 
+body.dark-theme .theme-btn:hover {
+    color: #60A5FA;
+    background-color: #1F2937;
+}
+
+body.dark-theme .navbar-username {
+    color: #60A5FA;
+}
+
+/* Hero Section Dark */
+body.dark-theme .hero {
+    background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+}
+body.dark-theme .hero-title, 
+body.dark-theme .section-title {
+    color: #F9FAFB;
+}
+body.dark-theme .hero-subtitle, 
+body.dark-theme .tech-stack-label {
+    color: #9CA3AF;
+}
+
+/* Cards & Boxes Dark (Skills, Education, Projects, Certs) */
+body.dark-theme .certifications,
+body.dark-theme .about { background-color: #111827; }
+body.dark-theme .projects { background-color: #1F2937; }
+
+body.dark-theme .hero-skill-item,
+body.dark-theme .cert-card {
+    background-color: #1F2937;
+    border-color: #374151;
+    color: #F9FAFB;
+}
+
+body.dark-theme .edu-school {
+    color: #D1D5DB;;
+}
+
+body.dark-theme .project-card {
+    background-color: #111827;
+    border-color: #374151;
+}
+
+body.dark-theme .education-box {
+    background-color: #1F2937; /* Removes the bulky gray box */
+    border: 1px solid #374151; /* Subtle dark border */
+    box-shadow: none; 
+}
+
+/* Fixes the light-mode colors on the graduation year badge */
+body.dark-theme .edu-year {
+    background-color: rgba(37, 99, 235, 0.15); /* Soft translucent blue */
+    color: #93C5FD; /* Bright, readable light blue */
+}
+
+body.dark-theme .project-card:hover,
+body.dark-theme .cert-card:hover {
+    border-color: #60A5FA;
+}
+
+/* Text inside cards */
+body.dark-theme .project-title, 
+body.dark-theme .cert-title, 
+body.dark-theme .edu-title, 
+body.dark-theme .edu-details h4 {
+    color: #F9FAFB;
+}
+body.dark-theme .project-desc, 
+body.dark-theme .about-text-box p, 
+body.dark-theme .cert-issuer, 
+body.dark-theme .contact-info p,
+body.dark-theme .hero-skill-item span {
+    color: #D1D5DB;
+}
+
+/* Modal Dark Mode */
+body.dark-theme .modal-content {
+    background-color: #1F2937;
+    border: 1px solid #374151;
+}
+body.dark-theme .modal-title { color: #F9FAFB; }
+body.dark-theme .modal-description p { color: #D1D5DB; }
+body.dark-theme .close-modal { color: #F9FAFB; }
+
+/* Invert icons that are purely black in light mode */
+body.dark-theme .hero-skill-icon[alt="Git"],
+body.dark-theme .hero-skill-icon[alt="Java"] {
+    /* Optional: Brightens darker logos slightly for visibility */
+    filter: brightness(1.2); 
+}
+
+/* Footer Dark Mode */
+body.dark-theme .footer {
+    /* Replaces the bright blue with a very deep, rich dark gradient */
+    background: linear-gradient(135deg, #111827 0%, #0B0F19 100%);
+    border-top: 1px solid #1F2937; /* Adds a subtle line to separate it from the content above */
+}
+
+/* Make sure the text stays crisp and readable */
+body.dark-theme .footer-title,
+body.dark-theme .footer-text,
+body.dark-theme .footer-copyright {
+    color: #9CA3AF;
+}
+
+body.dark-theme .footer-title {
+    color: #F9FAFB; /* Keeps the main heading bright */
+}
+
+/* Adds a nice blue glow to your social icons when hovered in dark mode */
+body.dark-theme .social-link:hover {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: #2563EB;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   ======================================== */
+
+/* --- TABLETS (Below 968px) --- */
+@media (max-width: 968px) {
+    /* Navbar Adjustments */
+    .navbar-container { padding: 0 20px; }
+    .navbar-right { gap: 10px; }
+    .navbar-link { margin-left: 10px; font-size: 0.9rem; }
+    
+    /* Hero Section (Stacks text on top, image below) */
+    .hero { padding: 80px 20px 0px; }
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 20px;
+    }
+    .hero-column-left {
+        align-items: center;
+        padding-bottom: 40px;
+    }
+    .hero-buttons { justify-content: center; margin-bottom: 2rem; }
+    .hero-tech-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-profile-img {
+        max-width: 400px; /* Scales the image down slightly */
+    }
+
+    /* About & Education Grids */
+    .about-grid {
+        grid-template-columns: 1fr; /* Stacks About text and Education box */
+        gap: 40px;
+        text-align: center;
+    }
+    .about-text-box .section-title {
+        text-align: center !important;
+    }
+    .about-text-box .section-title::after {
+        margin: 1rem auto 0; /* Rec Centers the underline */
+    }
+    .education-box {
+        text-align: left; /* Keeps the inner education details readable */
+    }
+
+    /* Projects & Certifications Grids */
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .cert-grid {
+        grid-template-columns: 1fr; /* Stacks certs on tablets */
+    }
+}
+
+/* --- MOBILE PHONES (Below 640px) --- */
+@media (max-width: 640px) {
+    /* Navbar */
+    .navbar-link { display: none; } /* Hides text links on very small screens to save space */
+    .navbar-right { justify-content: flex-end; width: 100%; }
+    
+    /* Hero */
+    .hero-title { font-size: 2.5rem; text-align: center; }
+    .hero-subtitle { 
+        font-size: 1.15rem; 
+        text-align: center;     /* Forces the text to center */
+        margin: 0 auto 30px;    /* Keeps it centered inside its container and preserves bottom spacing */
+    }
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-profile-img {
+        max-width: 220px; 
+        margin-bottom: -20px; /* Pulls the text up closer to the image */
+    }
+    
+    .btn {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+    }
+    .hero-skills {
+        gap: 10px; /* Tighter gap for small screens */
+    }
+
+    /* Modals (Pop-ups) */
+    .modal { padding: 10px; }
+    .modal-content {
+        padding: 25px 20px;
+        max-height: 85vh;
+    }
+    .modal-title { font-size: 1.5rem; }
+    .modal-gallery img { height: 180px; } /* Smaller images for mobile */
+    .modal-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* General Adjustments */
+    .section-title { font-size: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .footer-title { font-size: 2rem; }
+}
